@@ -3,7 +3,6 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 import json
@@ -11,22 +10,16 @@ import random
 import string
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import Dict, List, Set, Optional
+from typing import Dict, List, Optional
 import uuid
 from datetime import datetime, timezone
 import aiofiles
-import asyncio
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
-
 # Create the main app
-app = FastAPI()
+app = FastAPI(title="StudySync API")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
@@ -67,7 +60,11 @@ class RoomResponse(BaseModel):
 # API Routes
 @api_router.get("/")
 async def root():
-    return {"message": "StudySync API"}
+    return {"message": "StudySync API", "status": "healthy"}
+
+@api_router.get("/health")
+async def health_check():
+    return {"status": "healthy", "rooms_active": len(rooms)}
 
 @api_router.post("/rooms/create")
 async def create_room(data: RoomCreate):
@@ -237,21 +234,7 @@ async def broadcast_to_room(room_code: str, message: dict, exclude: str = None):
 # Include the router
 app.include_router(api_router)
 
-# Serve static files from frontend/public
-FRONTEND_DIR = ROOT_DIR.parent / "frontend" / "public"
-
-@app.get("/")
-async def serve_index():
-    return FileResponse(FRONTEND_DIR / "index.html")
-
-@app.get("/{path:path}")
-async def serve_static(path: str):
-    file_path = FRONTEND_DIR / path
-    if file_path.exists() and file_path.is_file():
-        return FileResponse(file_path)
-    # For SPA routing, return index.html
-    return FileResponse(FRONTEND_DIR / "index.html")
-
+# CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
@@ -260,13 +243,45 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Serve static files - check for production build first, then dev
+FRONTEND_BUILD_DIR = ROOT_DIR.parent / "frontend" / "build"
+FRONTEND_PUBLIC_DIR = ROOT_DIR.parent / "frontend" / "public"
+
+# Determine which frontend directory to use
+if FRONTEND_BUILD_DIR.exists():
+    FRONTEND_DIR = FRONTEND_BUILD_DIR
+    logging.info(f"Serving production build from {FRONTEND_DIR}")
+else:
+    FRONTEND_DIR = FRONTEND_PUBLIC_DIR
+    logging.info(f"Serving development files from {FRONTEND_DIR}")
+
+@app.get("/")
+async def serve_index():
+    index_file = FRONTEND_DIR / "index.html"
+    if index_file.exists():
+        return FileResponse(index_file)
+    return {"message": "StudySync API - Frontend not built"}
+
+@app.get("/{path:path}")
+async def serve_static(path: str):
+    # Skip API routes
+    if path.startswith("api/"):
+        raise HTTPException(status_code=404, detail="Not found")
+    
+    file_path = FRONTEND_DIR / path
+    if file_path.exists() and file_path.is_file():
+        return FileResponse(file_path)
+    
+    # For SPA routing, return index.html
+    index_file = FRONTEND_DIR / "index.html"
+    if index_file.exists():
+        return FileResponse(index_file)
+    
+    raise HTTPException(status_code=404, detail="Not found")
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
-
-@app.on_event("shutdown")
-async def shutdown_db_client():
-    client.close()
