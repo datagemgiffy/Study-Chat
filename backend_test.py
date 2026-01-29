@@ -187,7 +187,7 @@ class StudySyncAPITester:
             
             print(f"Connecting to WebSocket: {ws_endpoint}")
             
-            async with websockets.connect(ws_endpoint, timeout=10) as websocket:
+            async with websockets.connect(ws_endpoint) as websocket:
                 # Wait for initial messages (user_joined, chat_history)
                 try:
                     # Should receive user_joined message
