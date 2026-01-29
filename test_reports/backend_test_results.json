@@ -1,0 +1,44 @@
+{
+  "timestamp": "2026-01-29T02:36:43.504087",
+  "total_tests": 6,
+  "passed_tests": 5,
+  "success_rate": 0.8333333333333334,
+  "test_results": [
+    {
+      "test": "API Root Endpoint",
+      "success": true,
+      "details": "Status: 200, Response: {'message': 'StudySync API'}",
+      "timestamp": "2026-01-29T02:36:43.232283"
+    },
+    {
+      "test": "Create Room",
+      "success": true,
+      "details": "Room created: ELC9P3",
+      "timestamp": "2026-01-29T02:36:43.311217"
+    },
+    {
+      "test": "Check Room Exists (Valid)",
+      "success": true,
+      "details": "Room ELC9P3 exists: {'exists': True}",
+      "timestamp": "2026-01-29T02:36:43.352242"
+    },
+    {
+      "test": "Check Room Exists (Invalid)",
+      "success": true,
+      "details": "Invalid room check: {'exists': False}",
+      "timestamp": "2026-01-29T02:36:43.391006"
+    },
+    {
+      "test": "File Upload",
+      "success": true,
+      "details": "File uploaded: test.txt, URL: /api/uploads/5f704065962c45aabe8955c862e711f3.txt (Download verified)",
+      "timestamp": "2026-01-29T02:36:43.483978"
+    },
+    {
+      "test": "WebSocket Connection",
+      "success": false,
+      "details": "Error: BaseEventLoop.create_connection() got an unexpected keyword argument 'timeout'",
+      "timestamp": "2026-01-29T02:36:43.503799"
+    }
+  ]
+}
