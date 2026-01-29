@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import "./App.css";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+// Use relative URL in production, env var in development
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
 
 // ICE servers for WebRTC
 const iceServers = {
