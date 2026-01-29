@@ -210,8 +210,9 @@ function App() {
     
     window.history.pushState({}, '', `?room=${code}`);
     
+    // Build WebSocket URL - use current host if BACKEND_URL is empty (production)
     const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsHost = BACKEND_URL.replace(/^https?:\/\//, '');
+    const wsHost = BACKEND_URL ? BACKEND_URL.replace(/^https?:\/\//, '') : window.location.host;
     const wsUrl = `${wsProtocol}//${wsHost}/api/ws/${code}/${user}`;
     
     const ws = new WebSocket(wsUrl);
