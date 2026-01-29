@@ -1,0 +1,113 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "Creative Designer",
+    "mission": "Create a 'Study Zen' minimalist chat application that fosters focus and clarity.",
+    "principles": [
+      "Fusion over Imitation: Mix 'Notion' cleanliness with 'Discord' functionality.",
+      "Emotion First: The app should feel 'calm', 'focused', and 'ephemeral'.",
+      "Content is King: The chat and video content are the heroes; UI recedes.",
+      "Negative Space: Generous padding to prevent cognitive overload.",
+      "Contrast: Sharp text against soft backgrounds for maximum readability."
+    ]
+  },
+  "typography": {
+    "primary_font": "Manrope",
+    "secondary_font": "DM Sans",
+    "cdn_links": [
+      "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">",
+      "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>",
+      "<link href=\"https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Manrope:wght@400;600;800&display=swap\" rel=\"stylesheet\">"
+    ],
+    "rules": {
+      "headings": "font-family: 'Manrope', sans-serif; font-weight: 800; letter-spacing: -0.02em;",
+      "body": "font-family: 'DM Sans', sans-serif; font-weight: 400; line-height: 1.6;",
+      "ui_text": "font-family: 'DM Sans', sans-serif; font-weight: 500; letter-spacing: 0.01em;"
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#F9FAFB",
+      "surface": "#FFFFFF",
+      "surface_hover": "#F3F4F6",
+      "border": "#E5E7EB",
+      "text_main": "#111827",
+      "text_muted": "#6B7280",
+      "primary": "#0F172A",
+      "primary_foreground": "#FFFFFF",
+      "accent": "#10B981",
+      "error": "#EF4444",
+      "video_bg": "#000000"
+    },
+    "css_variables": ":root { --bg: #F9FAFB; --surface: #FFFFFF; --surface-hover: #F3F4F6; --border: #E5E7EB; --text-main: #111827; --text-muted: #6B7280; --primary: #0F172A; --primary-fg: #FFFFFF; --accent: #10B981; --error: #EF4444; --video-bg: #000000; }"
+  },
+  "layout": {
+    "spacing": {
+      "base": "4px",
+      "scale": {
+        "xs": "4px",
+        "sm": "8px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "32px",
+        "2xl": "48px",
+        "3xl": "64px"
+      }
+    },
+    "grid_system": "CSS Grid for the video layout, Flexbox for the chat layout.",
+    "border_radius": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px",
+      "full": "9999px"
+    }
+  },
+  "components": {
+    "landing_page": {
+      "description": "A centered, minimal card on a clean background.",
+      "structure": "<main class='landing-container'><div class='landing-card'><h1 class='logo'>StudySync</h1><p class='tagline'>Focus together. No login required.</p><div class='actions'><button id='create-room-btn' data-testid='create-room-btn'>Create New Room</button><div class='divider'>or</div><form id='join-form'><input type='text' placeholder='Enter Room Code' data-testid='room-code-input' /><button type='submit' data-testid='join-room-btn'>Join</button></form></div></div></main>",
+      "styles": ".landing-container { display: flex; align-items: center; justify-content: center; height: 100vh; background: var(--bg); } .landing-card { background: var(--surface); padding: 48px; border-radius: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); text-align: center; max-width: 400px; width: 100%; border: 1px solid var(--border); } .logo { font-size: 32px; margin-bottom: 8px; } .tagline { color: var(--text-muted); margin-bottom: 32px; }"
+    },
+    "chat_room": {
+      "description": "A split view: Sidebar (participants) + Main Chat + Video Overlay.",
+      "structure": "<div class='app-layout'><aside class='sidebar'><div class='room-info'><code>Room: <span id='room-code-display'></span></code></div><ul id='participant-list'></ul></aside><main class='chat-area'><div id='video-grid' class='video-grid hidden'></div><div id='chat-messages' class='chat-messages'></div><form id='chat-form'><button type='button' id='file-share-btn' data-testid='file-share-btn'>+</button><input type='text' placeholder='Type a message...' data-testid='chat-input' /><button type='submit' data-testid='send-msg-btn'>Send</button></form></main></div>",
+      "styles": ".app-layout { display: flex; height: 100vh; overflow: hidden; } .sidebar { width: 260px; background: var(--surface); border-right: 1px solid var(--border); padding: 24px; display: flex; flex-direction: column; } .chat-area { flex: 1; display: flex; flex-direction: column; background: var(--bg); position: relative; } .chat-messages { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; } .message { max-width: 70%; padding: 12px 16px; border-radius: 12px; font-size: 15px; line-height: 1.5; } .message.self { align-self: flex-end; background: var(--primary); color: var(--primary-fg); } .message.other { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); color: var(--text-main); } #chat-form { padding: 24px; background: var(--surface); border-top: 1px solid var(--border); display: flex; gap: 12px; }"
+    },
+    "video_call": {
+      "description": "A dynamic grid that overlays the top of the chat or takes over.",
+      "structure": "<div class='video-container'><video autoplay playsinline muted class='local-video'></video><div class='remote-videos'></div><div class='call-controls'><button id='toggle-mic' data-testid='toggle-mic'>Mic</button><button id='toggle-video' data-testid='toggle-video'>Cam</button><button id='share-screen' data-testid='share-screen'>Screen</button><button id='leave-call' class='danger' data-testid='leave-call'>Leave</button></div></div>",
+      "styles": ".video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding: 16px; background: var(--video-bg); min-height: 200px; max-height: 50vh; overflow-y: auto; } video { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; background: #333; }"
+    }
+  },
+  "assets": {
+    "icons": "Use Phosphor Icons via CDN: <script src=\"https://unpkg.com/@phosphor-icons/web\"></script>",
+    "icon_usage": "Use class names like 'ph ph-microphone', 'ph ph-video-camera', 'ph ph-paper-plane-right'."
+  },
+  "interactions": {
+    "transitions": "all 0.2s cubic-bezier(0.16, 1, 0.3, 1)",
+    "hover_states": "Buttons should lift slightly (-1px) and darken/lighten. Inputs should have a focus ring of 2px solid var(--primary)."
+  },
+  "implementation_guide": {
+    "tech_stack": "Vanilla HTML, CSS, JS. No frameworks.",
+    "file_structure": [
+      "/app/frontend/index.html",
+      "/app/frontend/style.css",
+      "/app/frontend/app.js"
+    ],
+    "steps": [
+      "1. Setup the HTML skeleton with the CDN links for Fonts and Icons.",
+      "2. Create the 'style.css' with the CSS Variables defined in 'colors' and 'layout'.",
+      "3. Implement the 'landing_page' logic in 'app.js' to handle room creation/joining.",
+      "4. Implement the 'chat_room' logic with WebSocket (or polling if backend requires) for messages.",
+      "5. Implement WebRTC logic for video calls using the 'video_call' structure.",
+      "6. Ensure 'data-testid' attributes are present on all interactive elements."
+    ]
+  },
+  "universal_guidelines": [
+    "Do not use 'Inter' font for headings.",
+    "Ensure all interactive elements have 'data-testid'.",
+    "No transparent backgrounds on overlays without blur.",
+    "Use 'Manrope' for headings and 'DM Sans' for body.",
+    "Follow the 'Study Zen' aesthetic: Minimal, Clean, Focused."
+  ]
+}
