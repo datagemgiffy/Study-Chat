@@ -1,149 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>StudySync - Focus Together</title>
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-  
-  <!-- Icons -->
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  
-  <!-- Styles -->
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <!-- Landing Page -->
-  <main id="landing-page" class="landing-container">
-    <div class="landing-card">
-      <h1 class="logo">StudySync</h1>
-      <p class="tagline">Focus together. No login required.</p>
-      
-      <div class="actions">
-        <div class="name-input-group">
-          <label for="user-name-input">Your Name</label>
-          <input 
-            type="text" 
-            id="user-name-input" 
-            placeholder="Enter your name" 
-            data-testid="user-name-input"
-            maxlength="20"
-          >
-        </div>
-        
-        <button id="create-room-btn" class="btn btn-primary" data-testid="create-room-btn">
-          <i class="ph ph-plus"></i>
-          Create New Room
-        </button>
-        
-        <div class="divider">
-          <span>or join existing</span>
-        </div>
-        
-        <form id="join-form">
-          <input 
-            type="text" 
-            id="room-code-input"
-            placeholder="Enter Room Code" 
-            data-testid="room-code-input"
-            maxlength="6"
-            style="text-transform: uppercase;"
-          >
-          <button type="submit" class="btn btn-secondary" data-testid="join-room-btn">
-            <i class="ph ph-sign-in"></i>
-            Join
-          </button>
-        </form>
-      </div>
-    </div>
-  </main>
-
-  <!-- Chat Room Page -->
-  <div id="chat-room-page" class="app-layout hidden">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="room-info">
-        <span class="room-label">Room Code</span>
-        <code id="room-code-display" data-testid="room-code-display"></code>
-        <button id="copy-code-btn" class="btn-icon" data-testid="copy-code-btn" title="Copy code">
-          <i class="ph ph-copy"></i>
-        </button>
-      </div>
-      
-      <div class="participants-section">
-        <h3><i class="ph ph-users"></i> Participants</h3>
-        <ul id="participant-list" data-testid="participant-list"></ul>
-      </div>
-      
-      <div class="sidebar-actions">
-        <button id="start-call-btn" class="btn btn-accent" data-testid="start-call-btn">
-          <i class="ph ph-video-camera"></i>
-          Start Video Call
-        </button>
-        <button id="leave-room-btn" class="btn btn-danger" data-testid="leave-room-btn">
-          <i class="ph ph-sign-out"></i>
-          Leave Room
-        </button>
-      </div>
-    </aside>
-
-    <!-- Main Chat Area -->
-    <main class="chat-area">
-      <!-- Video Grid (hidden by default) -->
-      <div id="video-grid" class="video-grid hidden" data-testid="video-grid">
-        <div class="video-container" id="local-video-container">
-          <video id="local-video" autoplay playsinline muted data-testid="local-video"></video>
-          <span class="video-label">You</span>
-        </div>
-        <div id="remote-videos"></div>
-      </div>
-      
-      <!-- Call Controls (hidden by default) -->
-      <div id="call-controls" class="call-controls hidden" data-testid="call-controls">
-        <button id="toggle-mic-btn" class="btn-control" data-testid="toggle-mic-btn" title="Toggle Microphone">
-          <i class="ph ph-microphone"></i>
-        </button>
-        <button id="toggle-video-btn" class="btn-control" data-testid="toggle-video-btn" title="Toggle Camera">
-          <i class="ph ph-video-camera"></i>
-        </button>
-        <button id="share-screen-btn" class="btn-control" data-testid="share-screen-btn" title="Share Screen">
-          <i class="ph ph-monitor"></i>
-        </button>
-        <button id="end-call-btn" class="btn-control btn-control-danger" data-testid="end-call-btn" title="End Call">
-          <i class="ph ph-phone-disconnect"></i>
-        </button>
-      </div>
-
-      <!-- Chat Messages -->
-      <div id="chat-messages" class="chat-messages" data-testid="chat-messages"></div>
-
-      <!-- Chat Input -->
-      <form id="chat-form" class="chat-form" data-testid="chat-form">
-        <input type="file" id="file-input" class="hidden" data-testid="file-input">
-        <button type="button" id="file-share-btn" class="btn-icon" data-testid="file-share-btn" title="Share file">
-          <i class="ph ph-paperclip"></i>
-        </button>
-        <input 
-          type="text" 
-          id="chat-input" 
-          placeholder="Type a message..." 
-          data-testid="chat-input"
-          autocomplete="off"
-        >
-        <button type="submit" class="btn-icon btn-send" data-testid="send-msg-btn" title="Send message">
-          <i class="ph ph-paper-plane-right"></i>
-        </button>
-      </form>
-    </main>
-  </div>
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="toast-container"></div>
-
-  <script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="description" content="StudySync - Focus together. No login required." />
+    <title>StudySync - Focus Together</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
 </html>
